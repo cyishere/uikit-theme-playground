@@ -12,3 +12,5 @@ export type ThemeVariable = {
 };
 
 export type ThemeVariablesCollection = Record<ThemeVarCategory, ThemeVariable[]>;
+
+export type ExportFormat = 'less' | 'scss';

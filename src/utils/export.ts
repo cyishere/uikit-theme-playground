@@ -1,21 +1,36 @@
-import type { ThemeVariablesCollection } from './types';
+import type { ThemeVariablesCollection, ExportFormat } from './types';
 import pkg from '../../package.json';
 
-export const generateLessTheme = (variablesCollection: ThemeVariablesCollection) => {
+export const generateTheme = (
+  variablesCollection: ThemeVariablesCollection,
+  format: ExportFormat = 'less'
+) => {
   const timestamp = new Date().toISOString().split('T')[0];
   let content = `// UIkit Custom Theme - Generated on ${timestamp}\n`;
   content += `// UIkit Version: ${pkg.devDependencies.uikit}\n\n`;
 
-  content += `// TODO: please update the actual uikit.theme.less file path for your project\n\n`;
-  content += `@import "uikit/uikit.theme.less";\n\n`;
+  const isSass = format === 'scss';
+
+  if (!isSass) {
+    content += `// TODO: please update the actual uikit.theme.less file path for your project\n\n`;
+    content += `@import "uikit/uikit.theme.less";\n\n`;
+  }
+
   content += `// Custom Variables\n`;
 
   for (const [category, variables] of Object.entries(variablesCollection)) {
     content += `\n// --- ${category} ---\n`;
 
     variables.forEach((v) => {
-      content += `${v.id}: ${v.unit ? v.value + v.unit : v.value};\n`;
+      const varName = isSass ? v.id.replace(/^@/, '$') : v.id;
+      content += `${varName}: ${v.unit ? v.value + v.unit : v.value};\n`;
     });
+  }
+
+  if (isSass) {
+    content += `\n// TODO: please update the actual uikit theme file path for your project\n\n`;
+    content += `@import "uikit/src/scss/variables-theme.scss";\n`;
+    content += `@import "uikit/src/scss/uikit-theme.scss";\n`;
   }
 
   return content;
