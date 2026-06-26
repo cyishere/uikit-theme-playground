@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ThemeVariable } from '@/utils/types';
+import type { ThemeVariable, ExportFormat } from '@/utils/types';
 import { watch } from 'vue';
 import { toCamelCase } from '@/utils/formatter';
-import { downloadFile, generateLessTheme } from '@/utils/export';
+import { downloadFile, generateTheme } from '@/utils/export';
 import { FONT_FAMILIES } from '@/utils/variables';
 import { applyTheme, resetTheme, themeState } from '@/stores/theme';
 
@@ -22,9 +22,9 @@ const getRangeAttrs = (variable: ThemeVariable) => ({
   max: variable.id === '@global-line-height' ? 2 : 100
 });
 
-const handleExport = () => {
-  const lessContent = generateLessTheme(themeState.variablesCollection);
-  downloadFile('uikit-custom-theme.less', lessContent);
+const handleExport = (format: ExportFormat) => {
+  const content = generateTheme(themeState.variablesCollection, format);
+  downloadFile(`uikit-custom-theme.${format}`, content);
 };
 
 watch(
@@ -109,14 +109,28 @@ watch(
       </div>
     </div>
 
-    <button
-      type="button"
-      class="uk-button uk-button-primary uk-width-1-1 uk-margin-small-bottom"
-      @click="handleExport"
-    >
-      <span uk-icon="download" class="uk-margin-small-right" aria-hidden="true"></span>
-      Download
-    </button>
+    <div class="uk-margin-small-bottom">
+      <button class="uk-button uk-button-primary uk-width-1-1" type="button">
+        <span uk-icon="download" class="uk-margin-small-right" aria-hidden="true"></span>
+        Download
+      </button>
+      <div uk-dropdown>
+        <button
+          class="uk-button uk-button-default uk-width-1-1"
+          type="button"
+          @click="() => handleExport('less')"
+        >
+          <code>.less</code> File
+        </button>
+        <button
+          class="uk-button uk-button-default uk-width-1-1 uk-margin-small-top"
+          type="button"
+          @click="() => handleExport('scss')"
+        >
+          <code>.scss</code> File
+        </button>
+      </div>
+    </div>
 
     <button type="button" class="uk-button uk-button-danger uk-width-1-1" @click="resetTheme">
       <span uk-icon="trash" class="uk-margin-small-right" aria-hidden="true"></span>

@@ -85,11 +85,25 @@ Download theme configuration.
 
 ### MVP Output
 
-- CSS file with variables
+- Export as `.less` or `.scss`
+
+**Less:**
 
 ```less
+@import 'uikit/uikit.theme.less';
+
 @global-primary-background: #1e87f0;
 @global-secondary-background: #222222;
+```
+
+**Sass:**
+
+```scss
+$global-primary-background: #1e87f0;
+$global-secondary-background: #222222;
+
+@import 'uikit/src/scss/variables-theme.scss';
+@import 'uikit/src/scss/uikit-theme.scss';
 ```
 
 ## 4.6 Reset Theme
@@ -111,7 +125,9 @@ Preview updates instantly
   ↓
 Inspects value on right panel
   ↓
-Clicks “Export”
+Hovers "Download"
+  ↓
+Selects ".less File" or ".scss File"
   ↓
 Downloads theme file
 ```

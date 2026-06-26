@@ -14,7 +14,7 @@ The UIkit Theme Playground allows developers to manipulate core UIkit variables 
 - **Real-time Compilation:** Changes are compiled on-the-fly using `less.js`.
 - **Cross-Tab Synchronization:** Open a demo page in a new tab and watch it update in real-time as you edit in the playground.
 - **Theme Presets:** Quickly switch between pre-configured theme styles (Elegant, Playful, Bold).
-- **Export Ready:** Download your customized theme as a ready-to-use `.less` file.
+- **Export Ready:** Download your customized theme as a ready-to-use `.less` or `.scss` file.
 
 ---
 
